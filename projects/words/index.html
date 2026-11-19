@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Word Chain</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app" id="app">
+    <main class="stage">
+      <header class="stage-top">
+        <p class="wordmark">Word Chain</p>
+        <div class="status">
+          <span id="round-label">Round 1</span>
+          <span id="score">0 points</span>
+          <button type="button" class="help-btn" id="help-open">How to play</button>
+        </div>
+      </header>
+
+      <section class="play" aria-labelledby="prompt">
+        <p class="prompt" id="prompt">Write a sentence using</p>
+        <h1 class="target-words" id="targets" aria-live="polite"></h1>
+
+        <form id="entry" autocomplete="off">
+          <label class="sr-only" for="sentence">Your sentence</label>
+          <textarea id="sentence" rows="3" placeholder="Type your sentence here" spellcheck="true" disabled></textarea>
+          <div class="entry-bar">
+            <p class="tally" id="tally"></p>
+            <p class="tries" id="tries"></p>
+            <button type="submit" id="check" disabled>Check sentence</button>
+          </div>
+        </form>
+
+        <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
+      </section>
+
+      <footer id="footer-judge">
+        <div class="judge-status" data-judge-status>
+          <p class="js-label">Checking your browser…</p>
+          <progress class="js-bar" max="1" aria-label="Model download progress" hidden></progress>
+          <p class="js-detail" hidden></p>
+          <button type="button" class="link-btn js-btn" hidden></button>
+        </div>
+      </footer>
+    </main>
+
+    <aside class="side" aria-label="Words and previous sentences">
+      <div class="side-head">
+        <h2 id="words-title">Words to include</h2>
+        <button type="button" class="toggle-btn" id="words-toggle" aria-expanded="true" aria-controls="word-list">Hide</button>
+      </div>
+      <div id="word-list"></div>
+      <div class="side-head wins-title">
+        <h2 id="wins-title">Previous sentences</h2>
+        <button type="button" class="toggle-btn" id="wins-toggle" aria-expanded="false" aria-controls="wins">Show</button>
+      </div>
+      <div id="wins" hidden></div>
+    </aside>
+  </div>
+
+  <div class="overlay" id="help" role="dialog" aria-modal="true" aria-labelledby="help-title" hidden>
+    <div class="panel">
+      <button type="button" class="close" id="help-close" aria-label="Close instructions">
+        <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" focusable="false">
+          <path d="M3 3l12 12M15 3L3 15" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+        </svg>
+      </button>
+      <h2 id="help-title">How to play</h2>
+      <ul class="rules">
+        <li>Write one sentence that uses today's word the way a dictionary would.</li>
+        <li>Each round adds the word from the day before. Round 2 needs two words, and keeps increasing until you hit 5 words.</li>
+        <li>A model on your computer reads each sentence. Putting a word in quotation marks or defining it does not count.</li>
+        <li>You get 3 tries per round. A round is worth the number of words times 100 points, minus 25 times the number of words for each failed try.</li>
+      </ul>
+      <h3>The judge</h3>
+      <div id="overlay-judge">
+        <div class="judge-status" data-judge-status>
+          <p class="js-label">Checking your browser…</p>
+          <progress class="js-bar" max="1" aria-label="Model download progress" hidden></progress>
+          <p class="js-detail" hidden></p>
+          <button type="button" class="link-btn js-btn" hidden></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="data/words.js"></script>
+  <script src="data/words-en.js"></script>
+  <script src="js/matcher.js"></script>
+  <script src="js/judge.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
